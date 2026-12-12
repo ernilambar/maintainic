@@ -1,101 +1,79 @@
 # Contributing to Maintainic
 
-Thanks for taking the time to contribute. This document covers local setup, coding standards, and the release process.
+Thanks for contributing. This guide covers setup, checks, and releasing.
 
-## Requirements
+## Setup
 
-- PHP 8.0 or newer
-- [Composer](https://getcomposer.org/)
-- [Node.js](https://nodejs.org/) with [pnpm](https://pnpm.io/)
-- A WordPress 6.6+ installation for manual testing
+Requires PHP 8.0+, Composer, and Node.js 22+ with pnpm 12+. A WordPress 6.6+ install is useful for manual testing.
 
-## Getting started
+```bash
+composer install
+pnpm install
+```
 
-1. Fork and clone the repository.
-2. Install dependencies:
+## Checks
 
-   ```bash
-   composer install
-   pnpm install
-   ```
+Run before opening a PR:
 
-3. Make your changes, then run the checks:
+```bash
+composer lint                                  # parallel-lint + PHPCS
+pnpm exec flatlog validate --file readme.txt   # changelog structure
+```
 
-   ```bash
-   composer lint
-   ```
-
-## Project structure
-
-- `app/` - PHP classes, autoloaded via PSR-4 (`Maintainic\` namespace)
-- `templates/` - maintenance page template
-- `languages/` - translation files
-- `maintainic.php` - plugin bootstrap
-
-New classes go in `app/` and are wired up from `Maintainic\Core\Bootstrap`.
+Fix auto-fixable PHP issues with `composer format`. CI runs both checks in `code-quality.yml`.
 
 ## Coding standards
 
-The project follows the WordPress Coding Standards, enforced by PHPCS (see `.phpcs.xml.dist`).
+Follow the WordPress Coding Standards (`.phpcs.xml.dist`).
 
-- Every PHP class file starts with `declare(strict_types=1);`.
-- Use short array syntax (`[]`, never `array()`).
-- Keep `use` statements alphabetically sorted, one per import, with no grouped or fully-qualified imports.
-- Use tabs for indentation in PHP.
-- All user-facing strings must use the `maintainic` text domain.
-- Read plugin options through `Maintainic\Setup\Option::get()`; never call the WordPress options API or `Manager` directly outside that facade.
+- Start every PHP class file with `declare(strict_types=1);`.
+- Use short arrays (`[]`), tabs for indentation, and alphabetically sorted, ungrouped `use` statements.
+- Prefix all user-facing strings with the `maintainic` text domain.
+- Read options only through `Maintainic\Setup\Option::get()`.
 
-Fix auto-fixable issues with:
+New classes go in `app/` under the `Maintainic\` PSR-4 namespace and are wired from `Maintainic\Core\Bootstrap`.
 
-```bash
-composer format
-```
+## Commits and pull requests
 
-## Commit messages
+- Use a concise imperative subject with a capital letter (`Add settings panel`); no `feat:`-style prefixes.
+- Keep each PR focused, describe the change and testing, and link the issue when one exists.
 
-- Start with a capitalized imperative verb, e.g. `Add settings panel` or `Fix login validation`.
-- Do not use conventional-commit prefixes such as `feat:` or `fix:`.
-- Keep the subject line concise; explain the "why" in the body if needed.
+## Changelog
 
-## Pull requests
+The changelog lives under `== Changelog ==` in `readme.txt` and is managed by [flatlog](https://github.com/ernilambar/flatlog), configured in `.flatlogrc.json`. Do not hand-edit the section.
 
-- Keep each pull request focused on a single change.
-- Make sure `composer lint` passes before opening the PR.
-- Describe what changed and how you tested it.
-- Link the related issue when one exists.
-
-## Translations
+Format: `= X.Y.Z - YYYY-MM-DD =` headers, `* ` bullets prefixed `Added:`, `Changed:`, or `Fixed:`, grouped in that order. Only the oldest release may use `* Initial release`.
 
 ```bash
-composer pot   # regenerate languages/maintainic.pot
-composer po    # update existing .po files
-composer mo    # compile .mo files
+pnpm exec flatlog bullet --file readme.txt "Added: New setting"
+pnpm exec flatlog release X.Y.Z --file readme.txt   # sets today's date
+pnpm exec flatlog validate --file readme.txt
 ```
 
-## Building and releasing
+`bullet` creates an unreleased block if none exists; `release` promotes it. CI rejects an invalid changelog.
 
-Build a distributable zip locally with:
+## Releasing
 
-```bash
-pnpm run deploy
-```
-
-This runs `predeploy` (cleans `build/`, `deploy/`, and `vendor/`, then installs production dependencies) before packaging with [packtor](https://www.npmjs.com/package/packtor). The zip is written to `deploy/`.
-
-To cut a release:
-
-1. Bump the version in `package.json`.
-2. Run `pnpm run version` to sync the version into `maintainic.php` and `readme.txt`.
-3. Add a `= X.Y.Z - DD Mon YYYY =` section under `== Changelog ==` in `readme.txt`.
-4. Commit the changes, then tag and push:
+1. Update `version` in `package.json`.
+2. Run `pnpm run version` to sync it into `maintainic.php` and `readme.txt`.
+3. Promote the changelog entry with `flatlog release X.Y.Z`.
+4. Commit, tag, and push:
 
    ```bash
    git tag vX.Y.Z
    git push origin vX.Y.Z
    ```
 
-The `Release` GitHub Actions workflow builds the zip and publishes a GitHub release. Release notes are taken from the matching changelog section in `readme.txt`, followed by a Full Changelog compare link.
+The `Release` workflow builds the zip with `pnpm run deploy` and publishes a GitHub release whose notes come from `flatlog get-release-notes`, followed by a Full Changelog link.
 
-## Reporting bugs
+## Translations
 
-Open an issue with steps to reproduce, expected vs. actual behavior, and your WordPress/PHP versions. For security vulnerabilities, please report them privately instead of opening a public issue.
+```bash
+composer pot   # regenerate languages/maintainic.pot
+composer po    # update .po files
+composer mo    # compile .mo files
+```
+
+## Bugs
+
+Open an issue with reproduction steps, expected vs. actual behavior, and WordPress/PHP versions. Report security issues privately.

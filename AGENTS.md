@@ -24,7 +24,12 @@ pnpm run vendor      # composer install --no-dev --no-scripts -o
 pnpm run predeploy   # clean build/deploy/vendor, then vendor
 pnpm run deploy      # build distributable zip via packtor
 pnpm run version     # bump version via easy-replace-in-files
+pnpm exec flatlog validate --file readme.txt  # changelog structure check
 ```
+
+## Changelog
+
+`readme.txt`'s `== Changelog ==` section is managed by flatlog (`.flatlogrc.json`): `= X.Y.Z - YYYY-MM-DD =` headers; `* ` bullets prefixed `Added:`, `Changed:`, or `Fixed:` in that order. Add entries with `pnpm exec flatlog bullet --file readme.txt "Added: ..."`, then promote with `flatlog release X.Y.Z` (sets today's date). Do not hand-edit. CI (`code-quality.yml`) validates it.
 
 ## Conventions
 

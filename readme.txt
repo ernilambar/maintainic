@@ -40,14 +40,14 @@ Yes. You can set the headline, description, background image, background color, 
 
 == Changelog ==
 
-= 1.0.3 - 07 Dec 2026 =
-* Tested up to WordPress 7.2
+= 1.0.3 - 2026-12-07 =
+* Changed: Tested up to WordPress 7.2
 
-= 1.0.2 - 09 Sep 2026 =
-* Update dependencies
+= 1.0.2 - 2026-09-09 =
+* Changed: Updated dependencies
 
-= 1.0.1 - 09 Sep 2026 =
-* Add Git updater
+= 1.0.1 - 2026-09-09 =
+* Added: Git updater
 
-= 1.0.0 =
+= 1.0.0 - 2025-10-16 =
 * Initial release
