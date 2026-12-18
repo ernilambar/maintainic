@@ -29,7 +29,7 @@ pnpm exec flatlog validate --file readme.txt  # changelog structure check
 
 ## Changelog
 
-`readme.txt`'s `== Changelog ==` section is managed by flatlog (`.flatlogrc.json`): `= X.Y.Z - YYYY-MM-DD =` headers; `* ` bullets prefixed `Added:`, `Changed:`, or `Fixed:` in that order. Add entries with `pnpm exec flatlog bullet --file readme.txt "Added: ..."`, then promote with `flatlog release X.Y.Z` (sets today's date). Do not hand-edit. CI (`code-quality.yml`) validates it.
+`readme.txt`'s `== Changelog ==` section is managed by flatlog (`.flatlogrc.json`, which links its JSON Schema via `$schema`): `= X.Y.Z - YYYY-MM-DD =` headers; `* ` bullets prefixed `Added:`, `Changed:`, or `Fixed:` in that order. Add entries with `pnpm exec flatlog bullet --file readme.txt "Added: ..."`, then promote with `pnpm exec flatlog release X.Y.Z --file readme.txt` (sets today's date; pass `--date YYYY-MM-DD` to override). `release major|minor|patch` is unavailable under `versionScheme: numeric`. Inspect pending notes with `pnpm exec flatlog get-release-notes --unreleased --file readme.txt` (exits 1 when empty). Do not hand-edit. CI (`code-quality.yml`) validates it.
 
 ## Conventions
 
