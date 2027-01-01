@@ -2,6 +2,12 @@
 
 Simple maintenance mode plugin for WordPress.
 
+[![Latest release](https://img.shields.io/github/v/release/ernilambar/maintainic?label=release&color=blue)](https://github.com/ernilambar/maintainic/releases/latest)
+[![CI status](https://img.shields.io/github/actions/workflow/status/ernilambar/maintainic/code-quality.yml?branch=main&label=CI)](https://github.com/ernilambar/maintainic/actions/workflows/code-quality.yml)
+[![Minimum WordPress version](https://img.shields.io/badge/WordPress-6.6%2B-blue?logo=wordpress)](#requirements)
+[![Required PHP version](https://img.shields.io/badge/PHP-8.0%2B-blue?logo=php)](#requirements)
+[![License](https://img.shields.io/github/license/ernilambar/maintainic?label=license&color=blue)](LICENSE)
+
 ## Features
 
 - Enable/disable maintenance mode with a single toggle
