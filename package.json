@@ -32,6 +32,6 @@
 		"@nilambar/flatlog": "3.2.0",
 		"easy-replace-in-files": "^3.0.0",
 		"packtor": "^2.0.0",
-		"rimraf": "^6.1.4"
+		"rimraf": "^6.1.6"
 	}
 }
